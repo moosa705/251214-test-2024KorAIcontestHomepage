@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="한국 AI 공모전 숏폼 및 이미지 수상작을 한눈에 모아보는 갤러리">
+  <title>AI 공모전 수상작 갤러리 | 한국 AI 아트 컬렉션</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🎨</span>
+        <span>AI 아트 갤러리</span>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="video">🎬 숏폼</button>
+        <button class="filter-btn" data-filter="image">🖼️ 이미지</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+    <h1 class="hero-title">한국 AI 공모전 수상작</h1>
+    <p class="hero-subtitle">
+      2024년 한국의 주요 AI 공모전에서 수상한 숏폼 영상과 이미지 작품을 한눈에 감상하세요. 
+      프롬프트를 복사하여 직접 AI 도구에서 테스트해보세요.
+    </p>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number" id="totalWorks">0</div>
+        <div class="stat-label">수상작</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="totalVideos">0</div>
+        <div class="stat-label">숏폼 영상</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="totalImages">0</div>
+        <div class="stat-label">이미지</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 갤러리 -->
+  <main class="gallery">
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- 카드가 JavaScript로 동적 생성됩니다 -->
+    </div>
+  </main>
+
+  <!-- 모달 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal">
+      <div class="modal-media" id="modalMedia">
+        <!-- 미디어가 동적으로 삽입됩니다 -->
+      </div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-contest" id="modalContest"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-award" id="modalAward">
+            <span>🏆</span>
+            <span id="modalAwardText"></span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">공모전 주제</h3>
+          <p class="modal-section-content" id="modalTheme"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">제작의도</h3>
+          <p class="modal-section-content" id="modalIntent"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">사용 AI 도구</h3>
+          <div class="modal-tools" id="modalTools">
+            <!-- 도구 태그가 동적으로 생성됩니다 -->
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section-title">생성 프롬프트</h3>
+          <div class="prompt-box">
+            <button class="copy-btn" id="copyBtn">
+              <span>📋</span>
+              <span id="copyBtnText">복사하기</span>
+            </button>
+            <pre class="prompt-text" id="modalPrompt"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <p class="footer-text">
+      © 2024 AI 공모전 수상작 갤러리 | 한국 AI 아트 컬렉션
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
